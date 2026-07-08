@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Home - Student Portal{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Student Portal</h1>
+    <p>Django Authentication, Authorization va Custom User Model — uy vazifasi.</p>
+    <p>Loyihani <b>README.md</b> dagi QADAM'lar bo'yicha bosqichma-bosqich quring.</p>
+    {% if user.is_authenticated %}
+        <p>Xush kelibsiz, <b>{{ user.username }}</b>!</p>
+    {% endif %}
+</div>
+{% endblock %}

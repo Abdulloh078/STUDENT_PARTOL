@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Kurslar</h1>
+
+    {# QADAM 8 - bajarildi #}
+    {% if perms.courses.add_course %}
+        <a class="btn" href="{% url 'course_create' %}">+ Yangi kurs</a>
+    {% endif %}
+
+    {% if courses %}
+        <table>
+            <thead><tr><th>Nomi</th><th>Muallif</th><th>Sana</th></tr></thead>
+            <tbody>
+            {% for course in courses %}
+                <tr>
+                    <td>{{ course.title }}</td>
+                    <td>{{ course.created_by.username }}</td>
+                    <td>{{ course.created_at|date:"Y-m-d" }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Hozircha kurslar yo'q.</p>
+    {% endif %}
+</div>
+{% endblock %}

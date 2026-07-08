@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Yangi kurs{% endblock %}
+{% block content %}
+<div class="card form-card">
+    <h1>Yangi kurs qo'shish</h1>
+
+    {# QADAM 8 - bajarildi #}
+    <form method="post">
+        {% csrf_token %}
+        <p><label>Nomi</label><input type="text" name="title" required></p>
+        <p><label>Tavsif</label><textarea name="description"></textarea></p>
+        <button class="btn" type="submit">Saqlash</button>
+    </form>
+</div>
+{% endblock %}
